@@ -296,7 +296,7 @@ function parseRange(r){if(!r)return null;var m=String(r).split('~');if(m.length<
 function isOpenAt(r){var p=parseRange(r);if(!p)return false;var n=nowMin();if(p[0]<=p[1]){return n>=p[0]&&n<p[1]}
  return n>=p[0]||n<(p[1]-1440)}
 function fmtHM(t){var p=String(t).trim().split(':');var h=+p[0];var mm=p[1]||'00';if(h>=24)return '익일 '+('0'+(h-24)).slice(-2)+':'+mm;return ('0'+h).slice(-2)+':'+mm}
-function prettyRange(r){if(!r)return '운영시간 미등록';var m=String(r).split(/[~-]/);if(m.length<2)return String(r);return fmtHM(m[0])+'~'+fmtHM(m[1])}
+function prettyRange(r){if(!r)return '운영시간 미등록';var m=String(r).split(/[~-]/);if(m.length<2)return String(r);var a=m[0],b=m[1];var p1=String(a).split(':'),p2=String(b).split(':');var ea=fmtHM(a);var eb=fmtHM(b);if(eb.indexOf('익일')<0&&(+p2[0])<24){var s1=(+p1[0])*60+ (+p1[1]||0);var e1=(+p2[0])*60+ (+p2[1]||0);if(e1<=s1)eb='익일 '+('0'+(+p2[0])).slice(-2)+':'+(p2[1]||'00')}return ea+'~'+eb}
 function mapLink(name,addr){return 'https://map.naver.com/p/search/'+encodeURIComponent(name+' '+(addr||''))}
 function kakaoSearch(name,addr){return 'https://map.kakao.com/link/search/'+encodeURIComponent(name+' '+(addr||''))}
 function kakaoTo(name,lat,lng){return 'https://map.kakao.com/link/to/'+encodeURIComponent(name)+','+lat+','+lng}
